@@ -6,7 +6,7 @@ affiliation: College of Artificial Intelligence
 university: Zhejiang University
 university_url: https://www.zju.edu.cn
 affiliation_url: https://ai.zju.edu.cn/
-appointment: ZJU Young Professor, Ph.D. Advisor
+appointment: ZJU100 Young Professor, Ph.D. Advisor
 email: chenshuang0804@gmail.com
 scholar: https://scholar.google.com/citations?user=M_RDb50AAAAJ
 cv: assets/files/cv.pdf
@@ -62,7 +62,7 @@ I’m broadly interested in computer architecture and computer systems. In recen
   [arXiv](https://arxiv.org/abs/2606.22541) · [PDF](assets/files/asap.pdf)
 
 - **Harli: SLO-Aware Co-location of LLM Inference and PEFT-based Finetuning on Model-as-a-Service Platforms.**  
-  *Ao Xu, Han Zhao, Weihao Cui, Quan Chen\*, Yukang Chen, Shulai Zhang, Shuang Chen, Jiemin Jiang, Zhibin Yu, Minyi Guo* — **arXiv preprint · 2025**\
+  *Ao Xu, Han Zhao, Weihao Cui, Quan Chen, Yukang Chen, Shulai Zhang, Shuang Chen, Jiemin Jiang, Zhibin Yu, Minyi Guo* — **arXiv preprint · 2025**\
   [arXiv](https://arxiv.org/abs/2511.11729)
 
 - **Barbell: An Extensible Generator of On-Demand Loads for Interactive Cloud Services**  
