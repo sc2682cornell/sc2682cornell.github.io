@@ -1,122 +1,163 @@
-/* ============================================
-   Populates the page from inline markdown content.
-   Run `node build.js` to sync content.md into
-   index.html before deploying.
-   ============================================ */
-
 document.addEventListener('DOMContentLoaded', () => {
+  const content = document.getElementById('content-data');
+  const [, frontmatter, ...body] = content.textContent.trim().split(/^---\s*$/m);
+  const profile = Object.fromEntries(
+    frontmatter.trim().split('\n').map(line => {
+      const separator = line.indexOf(':');
+      return [line.slice(0, separator).trim(), line.slice(separator + 1).trim()];
+    })
+  );
+  const sections = Object.fromEntries(
+    body.join('---').split(/^# /m).slice(1).map(section => {
+      const [heading, ...lines] = section.split('\n');
+      return [heading.toLowerCase(), lines.join('\n').trim()];
+    })
+  );
 
-  /* ---------- Read markdown from script tag ---------- */
-  const script = document.getElementById('content-data');
-  if (!script) return;
-  const raw = script.textContent.trim();
-
-  /* ---------- Parse YAML frontmatter ---------- */
-  const parts = raw.split('---');
-  const fm = {};
-  if (parts.length >= 2) {
-    parts[1].trim().split('\n').forEach(line => {
-      const idx = line.indexOf(':');
-      if (idx > 0) fm[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
-    });
-  }
-  const body = parts.slice(2).join('---').trim();
-
-  /* ---------- Split body into H1-level sections ---------- */
-  const sections = {};
-  const lines = body.split('\n');
-  let key = null;
-  let buf = [];
-
-  for (const line of lines) {
-    const m = line.match(/^# (.+)$/);
-    if (m) {
-      if (key) sections[key.toLowerCase()] = buf.join('\n').trim();
-      key = m[1];
-      buf = [];
-    } else {
-      buf.push(line);
-    }
-  }
-  if (key) sections[key.toLowerCase()] = buf.join('\n').trim();
-
-  /* ---------- Populate About (photo, name, title, links) ---------- */
-
-  const photoEl = document.getElementById('about-photo');
-  if (fm.photo) {
-    photoEl.src = fm.photo;
-    photoEl.alt = fm.name || '';
-    photoEl.onerror = function () { this.style.display = 'none'; };
-  } else {
-    photoEl.style.display = 'none';
-  }
-
-  document.getElementById('about-name').textContent = fm.name || '';
-  document.getElementById('about-title').textContent = fm.title || '';
-
-  const linksEl = document.getElementById('about-links');
-  const linkDefs = [];
-  if (fm.email)   linkDefs.push(['Email', 'mailto:' + fm.email]);
-  if (fm.cv)      linkDefs.push(['CV', fm.cv]);
-  if (fm.scholar) linkDefs.push(['Google Scholar', fm.scholar]);
-  linksEl.innerHTML = linkDefs.map(([label, url]) =>
-    `<a href="${url}" target="_blank">${label}</a>`
-  ).join('');
-
-  const navCv = document.getElementById('nav-cv');
-  if (navCv && fm.cv) navCv.href = fm.cv;
-
-  const aboutRaw = sections['about'] || '';
-  const subIdx = aboutRaw.indexOf('\n## ');
-  const bioText = subIdx >= 0 ? aboutRaw.slice(0, subIdx).trim() : aboutRaw;
-  const subText = subIdx >= 0 ? aboutRaw.slice(subIdx).trim() : '';
-
-  document.getElementById('about-bio').innerHTML =
-    bioText ? marked.parse(bioText) : '';
-  document.getElementById('about-edu').innerHTML =
-    subText ? marked.parse(subText) : '';
-
-  /* ---------- Populate other sections ---------- */
-  ['experience','publications','service','teaching'].forEach(key => {
-    const el = document.getElementById('section-' + key);
-    if (el && sections[key]) {
-      el.innerHTML = '<div class="md-content">' + marked.parse(sections[key]) + '</div>';
-    }
+  document.getElementById('about-name').textContent = profile.name;
+  document.getElementById('about-name-zh').textContent = profile.name_zh;
+  document.getElementById('about-appointment').textContent = profile.appointment || '';
+  document.getElementById('about-position').textContent = profile.title || '';
+  const affiliationLines = document.getElementById('about-affiliation');
+  const affiliations = [
+    [profile.affiliation, profile.affiliation_url],
+    [profile.university, profile.university_url],
+    [profile.address && `Address: ${profile.address}`]
+  ];
+  affiliations.filter(([label]) => label).forEach(([label, url], index) => {
+    if (index > 0) affiliationLines.append(document.createElement('br'));
+    const line = document.createElement(url ? 'a' : 'span');
+    line.textContent = label;
+    if (url) line.href = url;
+    affiliationLines.append(line);
   });
 
-  /* ---------- Navigation ---------- */
-  const nav = document.querySelector('.nav__links');
-  const toggle = document.querySelector('.nav__toggle');
+  const photo = document.getElementById('about-photo');
+  if (profile.photo) {
+    photo.src = profile.photo;
+    photo.alt = [profile.name, profile.name_zh].filter(Boolean).join(' ');
+    photo.hidden = false;
+    photo.addEventListener('error', () => { photo.hidden = true; }, { once: true });
+  }
+
+  const profileLinks = document.getElementById('about-links');
+  const links = [
+    ['CV', profile.cv],
+    ['Google Scholar', profile.scholar],
+    ['Email', profile.email && 'mailto:' + profile.email],
+    [profile.partner_name && `${profile.partner_name}'s homepage`, profile.partner_url, '♥']
+  ];
+
+  links.filter(([label, url]) => label && url).forEach(([label, url, icon]) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = icon || label;
+    if (icon) {
+      link.className = 'about__partner';
+      link.setAttribute('aria-label', label);
+    }
+    item.append(link);
+    profileLinks.append(item);
+  });
+
+  if (typeof marked !== 'undefined') {
+    document.getElementById('about-bio').innerHTML = marked.parse(sections.about || '');
+
+    ['news', 'experience', 'publications', 'service', 'teaching'].forEach(key => {
+      const container = document.getElementById('section-' + key);
+      const markdown = (sections[key] || '').replace(/^## /gm, '### ');
+      const rendered = document.createElement('div');
+      rendered.className = 'md-content';
+      rendered.innerHTML = marked.parse(markdown);
+      container.append(rendered);
+    });
+
+    const publications = document.querySelector('#section-publications .md-content');
+    const note = publications.querySelector(':scope > p');
+    const list = publications.querySelector(':scope > ul');
+    if (list) {
+      note?.classList.add('publication-note');
+      list.className = 'publication-list';
+
+      list.querySelectorAll(':scope > li').forEach(item => {
+        const title = item.querySelector('strong');
+        const authors = item.querySelector('em');
+        const venue = authors?.nextElementSibling;
+        if (!title || venue?.tagName !== 'STRONG') return;
+
+        const heading = document.createElement('h3');
+        const authorLine = document.createElement('p');
+        const venueLine = document.createElement('p');
+        const resources = document.createElement('div');
+        const details = document.createElement('div');
+
+        heading.className = 'publication__title';
+        heading.textContent = title.textContent;
+        authorLine.className = 'publication__authors';
+        venueLine.className = 'publication__venue';
+        venueLine.textContent = venue.textContent;
+        resources.className = 'publication__links';
+        resources.append(...item.querySelectorAll('a'));
+
+        const authorNames = authors.textContent.split(profile.name);
+        if (authorNames.length === 2) {
+          const name = document.createElement('strong');
+          name.textContent = profile.name;
+          authorLine.append(authorNames[0], name, authorNames[1]);
+        } else {
+          authorLine.textContent = authors.textContent;
+        }
+
+        details.append(heading, authorLine, resources);
+        item.className = 'publication';
+        item.replaceChildren(venueLine, details);
+      });
+    }
+  }
+
+  const nav = document.querySelector('.nav');
+  const toggle = nav.querySelector('.nav__toggle');
+  const navLinks = [...nav.querySelectorAll('.nav__link')];
+  const pageSections = [...document.querySelectorAll('main > section[id]:not([hidden])')];
+
+  function setMenuOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+  }
 
   toggle.addEventListener('click', () => {
-    nav.classList.toggle('active');
-    toggle.classList.toggle('active');
+    setMenuOpen(toggle.getAttribute('aria-expanded') === 'false');
   });
-
-  document.querySelectorAll('.nav__link').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('active');
-      toggle.classList.remove('active');
-    });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenuOpen(false);
   });
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        document.querySelectorAll('.nav__link').forEach(link => {
-          link.classList.toggle('nav__link--active', link.getAttribute('href') === '#' + id);
-        });
-      }
-    });
-  }, { rootMargin: '-60px 0px -50% 0px' });
-
-  document.querySelectorAll('.section[id]').forEach(s => observer.observe(s));
-
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.nav') && nav.classList.contains('active')) {
-      nav.classList.remove('active');
-      toggle.classList.remove('active');
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggle.focus();
     }
   });
+
+  function updateActiveLink() {
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const section = (bottom ? pageSections.at(-1) : pageSections.findLast(
+      item => item.getBoundingClientRect().top <= nav.offsetHeight + 24
+    )) || pageSections[0];
+    const href = '#' + section.id;
+
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === href) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  window.addEventListener('resize', updateActiveLink);
+  updateActiveLink();
 });
