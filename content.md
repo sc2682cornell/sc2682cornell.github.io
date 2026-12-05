@@ -7,9 +7,9 @@ university: Zhejiang University
 university_url: https://www.zju.edu.cn
 affiliation_url: https://ai.zju.edu.cn/
 appointment: ZJU100 Young Professor, Ph.D. Advisor
-email: chenshuang0804@gmail.com
+email: shuang.chen@zju.edu.cn
 scholar: https://scholar.google.com/citations?user=M_RDb50AAAAJ
-cv: assets/files/cv.pdf
+cv: assets/files/cv.pdf?v=f8c977b
 photo: assets/images/profile.jpg
 partner_name: Shunning Jiang
 partner_url: https://www.csl.cornell.edu/~shunning/
@@ -24,6 +24,8 @@ I received my Ph.D. in Computer Engineering from Cornell University in 2021, und
 ## Research Interests
 
 I’m broadly interested in computer architecture and computer systems. In recent years, I’ve focused on building systems for faster or more efficient LLM inference. Looking ahead, I hope to design better AI systems across the hardware and software stack, and bring AI acceleration to a wider range of applications.
+
+<p class="about__recruitment"><em>I am looking for motivated PhD and undergrad students to join my group!<br>If you are excited about AI infrastructure, please send me an email with your CV.</em></p>
 
 # News
 
@@ -132,7 +134,6 @@ I’m broadly interested in computer architecture and computer systems. In recen
 
 - **CS5420/ECE5750: Advanced Computer Architecture** — Graduate TA, Cornell (Sep – Dec 2020)
 - **CS5420/ECE5750: Advanced Computer Architecture** — Graduate TA, Cornell (Sep – Dec 2019)
-- **CS 5199: Competition Programming & Problem Solving** — Guest Lecturer, Cornell (Sep 2019)  
-  *Invited lecture on binary search*
+- **CS 5199: Competition Programming & Problem Solving** — Guest Lecturer, Cornell (Sep 2019)
 - **ECE 2400: Computer Systems Programming** — Head TA, Cornell (Jan – May 2017)
 - **CS4420/ECE4750: Computer Architecture** — Graduate TA, Cornell (Aug – Dec 2016)

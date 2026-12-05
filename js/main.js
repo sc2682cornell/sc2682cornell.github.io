@@ -44,22 +44,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const links = [
     ['CV', profile.cv],
     ['Google Scholar', profile.scholar],
-    ['Email', profile.email && 'mailto:' + profile.email],
-    [profile.partner_name && `${profile.partner_name}'s homepage`, profile.partner_url, '♥']
+    ['Email', profile.email && 'mailto:' + profile.email]
   ];
 
-  links.filter(([label, url]) => label && url).forEach(([label, url, icon]) => {
+  links.filter(([label, url]) => label && url).forEach(([label, url]) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
-    link.textContent = icon || label;
-    if (icon) {
-      link.className = 'about__partner';
-      link.setAttribute('aria-label', label);
-    }
+    link.textContent = label;
     item.append(link);
     profileLinks.append(item);
   });
+
+  const footerPartner = document.getElementById('footer-partner');
+  if (profile.partner_name && profile.partner_url) {
+    footerPartner.href = profile.partner_url;
+    footerPartner.setAttribute('aria-label', `${profile.partner_name}'s homepage`);
+    footerPartner.hidden = false;
+  }
 
   if (typeof marked !== 'undefined') {
     document.getElementById('about-bio').innerHTML = marked.parse(sections.about || '');

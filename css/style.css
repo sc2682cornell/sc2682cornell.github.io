@@ -166,6 +166,10 @@ a:hover { color: var(--accent-hover); }
 
 .about__bio { max-width: 78ch; }
 .about__bio p + p { margin-top: 0.75rem; }
+.about__recruitment {
+  color: #a02836;
+  font-weight: 700;
+}
 .about__bio h2 {
   margin: 1rem 0 0.35rem;
   font-size: 1.1rem;
@@ -182,12 +186,13 @@ a:hover { color: var(--accent-hover); }
   list-style: none;
 }
 
-.about__links a {
+.about__links a,
+.footer__partner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 2.75rem;
-  min-height: 2.75rem;
+  min-height: 2.125rem;
   padding-inline: 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0.35rem;
@@ -199,7 +204,7 @@ a:hover { color: var(--accent-hover); }
 
 .about__links a:hover { background: var(--surface); }
 
-.about__links .about__partner {
+.footer .footer__partner {
   border-color: #ebd2db;
   background: #fff7fa;
   color: #8b294a;
@@ -207,7 +212,7 @@ a:hover { color: var(--accent-hover); }
   font-weight: 400;
 }
 
-.about__links .about__partner:hover { background: #faeaf0; }
+.footer__partner:hover { background: #faeaf0; }
 
 .about__photo {
   grid-area: portrait;
@@ -343,9 +348,16 @@ a:hover { color: var(--accent-hover); }
 
 .footer .container {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
+}
+
+.footer__credit {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 @media (max-width: 42rem) {
