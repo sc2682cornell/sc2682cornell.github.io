@@ -6,7 +6,7 @@
   <meta name="description" content="COOL Lab at Zhejiang University builds cool AI systems through co-design across the entire system stack.">
   <title>COOL Lab | Zhejiang University</title>
   <link rel="icon" type="image/png" href="../assets/images/cool-avatar.png?v=4">
-  <link rel="stylesheet" href="../css/style.css?v=20">
+  <link rel="stylesheet" href="../css/style.css?v=22">
   <script src="../js/main.js?v=10" defer></script>
 </head>
 <body class="lab-page">
@@ -28,23 +28,35 @@
 
   <main>
     <section class="section lab__hero" aria-labelledby="lab-title">
-      <div class="container lab__intro">
-        <div>
-          <h1 id="lab-title"><img src="../assets/images/cool-avatar.png?v=4" alt="" width="80" height="80">COOL Lab</h1>
+      <div class="container lab__masthead">
+        <div class="lab__identity">
+          <img src="../assets/images/cool-avatar.png?v=4" alt="" width="180" height="180">
+          <h1 id="lab-title">COOL Lab</h1>
           <p class="lab__name">Co-design and Optimization across Layers</p>
           <p class="lab__affiliation">College of Artificial Intelligence, Zhejiang University</p>
-          <p class="lab__summary">We build cool AI systems through co&#8209;design across the entire system stack.</p>
-          <p class="lab__recruitment">Interested in joining the lab? Feel free to <a href="mailto:shuang.chen@zju.edu.cn">email</a> us your CV!</p>
         </div>
         <img class="lab__diagram" src="layers.svg?v=3" width="450" height="280" alt="The AI system stack from top to bottom: Models &amp; Applications, Frameworks &amp; Systems, and Chips &amp; Hardware.">
-        <div class="lab__contact">
-          <div class="lab__code">
-            <h2 id="lab-projects">Open Source Projects</h2>
-            <ul class="about__links" aria-labelledby="lab-projects">
-              <li><a href="https://gitcode.com/ZJU-COOL/">GitCode <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/ZJU-COOL">GitHub <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lab-mission">
+      <div class="container lab__mission">
+        <h2 class="section__title" id="lab-mission">Mission</h2>
+        <p class="lab__summary">We build cool AI systems through co&#8209;design across the entire system stack.</p>
+        <a class="lab__recruitment" href="mailto:shuang.chen@zju.edu.cn">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 15v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3h15" fill="white"/>
+            <path d="m4 11 11 9a2.5 2.5 0 0 0 3 0l7-6"/>
+            <path d="M29 1q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7Z" fill="#00ac98" stroke="none"/>
+          </svg>
+          <span><strong>Interested in joining the lab?</strong> Feel free to <span class="lab__email">email us your CV</span>!</span>
+        </a>
+        <div class="lab__code">
+          <h3 id="lab-projects">Open Source Projects</h3>
+          <ul class="about__links" aria-labelledby="lab-projects">
+            <li><a href="https://gitcode.com/ZJU-COOL/">GitCode <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/ZJU-COOL">GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </div>
       </div>
     </section>
