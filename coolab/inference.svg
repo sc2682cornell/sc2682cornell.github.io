@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Inference and fine-tuning share one accelerator and have separate performance targets</title>
+  <style>
+    #compact { display: none }
+    @media (max-width: 192px) {
+      #diagram { display: none }
+      #compact { display: inline }
+    }
+    text { font: 600 15px system-ui, sans-serif; fill: #164b68; text-anchor: middle }
+  </style>
+  <defs>
+    <g id="inference">
+      <path d="M-14-16h28q7 0 7 7V5q0 7-7 7H-3l-10 8v-8h-1q-7 0-7-7V-9q0-7 7-7Z" fill="#fff" stroke="#155a80" stroke-width="2.2"/>
+      <g fill="#208aba">
+        <circle cx="-10" cy="-2" r="2.7"/><circle cy="-2" r="2.7"/><circle cx="10" cy="-2" r="2.7"/>
+      </g>
+    </g>
+    <g id="tuning" stroke="#0a8f87" stroke-width="2.4">
+      <path d="M-16 13a20 20 0 0 1 29-28l3 3m0-9v9H7M16-13a20 20 0 0 1-29 28l-3-3m0 9v-9h9"/>
+      <g fill="#4cdec3" stroke-width="1.4">
+        <rect x="-9" y="-9" width="7" height="7" rx="1.5"/>
+        <rect x="2" y="-9" width="7" height="7" rx="1.5" fill="white"/>
+        <rect x="-9" y="2" width="7" height="7" rx="1.5" fill="#b8f5e7"/>
+        <rect x="2" y="2" width="7" height="7" rx="1.5"/>
+      </g>
+    </g>
+    <g id="pins" stroke="#1d5a79" stroke-width="3.5">
+      <path d="M-32-46v-6m9 6v-6m9 6v-6m9 6v-6m10 6v-6m9 6v-6m9 6v-6m9 6v-6"/>
+    </g>
+    <g id="tiles" fill="currentColor">
+      <rect x="-31" width="13" height="13" rx="2.5"/>
+      <rect x="-15" width="13" height="13" rx="2.5"/>
+      <rect x="1" width="13" height="13" rx="2.5"/>
+      <rect x="17" width="13" height="13" rx="2.5"/>
+    </g>
+    <g id="accelerator">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/>
+      <use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+      <rect x="-46" y="-46" width="92" height="92" rx="9" fill="#bce6f5" stroke="#124869" stroke-width="2.2"/>
+      <rect x="-39" y="-39" width="78" height="78" rx="5" fill="#103f60"/>
+      <use href="#tiles" y="-31" color="#76c9f1"/>
+      <use href="#tiles" y="-15" color="#43a9e1"/>
+      <use href="#tiles" y="1" color="#20c0ae"/>
+      <use href="#tiles" y="17" color="#60e3c8"/>
+      <rect x="17" y="-15" width="13" height="13" rx="2.5" fill="#20c0ae"/>
+      <rect x="-31" y="1" width="13" height="13" rx="2.5" fill="#43a9e1"/>
+    </g>
+    <g id="target" stroke="currentColor" stroke-width="2.2">
+      <path d="M-5-23H5M0-23v6M12-11l4-4"/>
+      <circle r="18" fill="#fff"/>
+      <path d="M-8 0l6 6L9-6" stroke-width="3.5"/>
+    </g>
+    <g id="path" stroke="currentColor" stroke-width="2.3">
+      <path d="M81 45h15q5 0 9 4l20 20q4 4 9 4h11M234 73h12q5 0 9-4l20-20q4-4 9-4h6"/>
+      <path d="M282 39l7 6-7 6"/>
+      <circle cx="114" cy="58" r="3.5" fill="#fff"/>
+    </g>
+  </defs>
+  <svg id="diagram" viewBox="-12 -4 384 192">
+    <use href="#path" color="#228dc1"/>
+    <use href="#path" color="#09a494" transform="translate(0 178) scale(1 -1)"/>
+    <use href="#inference" x="51" y="45"/>
+    <use href="#tuning" x="51" y="133"/>
+    <use href="#accelerator" x="190" y="89"/>
+    <use href="#target" x="318" y="45" color="#207fb0"/>
+    <use href="#target" x="318" y="133" color="#0a9389"/>
+    <text x="51" y="82">Inference</text>
+    <text x="51" y="172">Fine-tuning</text>
+    <text x="190" y="172">Shared accelerator</text>
+  </svg>
+  <svg id="compact" viewBox="0 0 144 268">
+    <use href="#inference" x="35" y="32"/><use href="#tuning" x="109" y="32"/>
+    <g stroke-width="3">
+      <path d="M35 61v7l18 18v11M53 171v11l-18 18v8" stroke="#228dc1"/>
+      <path d="M109 61v7L91 86v11M91 171v11l18 18v8" stroke="#09a494"/>
+    </g>
+    <use href="#accelerator" x="72" y="134"/>
+    <use href="#target" x="35" y="238" color="#207fb0"/>
+    <use href="#target" x="109" y="238" color="#0a9389"/>
+  </svg>
+</svg>

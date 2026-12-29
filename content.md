@@ -113,6 +113,7 @@ I’m broadly interested in computer architecture and computer systems. In recen
 ## Program Committee
 
 - HPCA 2027, 2026
+- ISCA 2027
 - MICRO 2026
 - NSDI 2026
 - ASPLOS 2024, 2023

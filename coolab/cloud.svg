@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Cloud services share a host while latency stays below an SLO threshold</title>
+  <style>
+    #compact { display: none }
+    @media (max-width: 192px) {
+      #diagram { display: none }
+      #compact { display: inline }
+    }
+    text { font: 600 15px system-ui, sans-serif; fill: #164b68 }
+  </style>
+  <defs>
+    <g id="web" stroke="#1a729c" stroke-width="2">
+      <rect x="-18" y="-14" width="36" height="28" rx="4" fill="#fff"/>
+      <path d="M-18-6h36"/>
+      <path d="M-12-10h1m4 0h1" stroke-width="2.6"/>
+      <path d="M-5 0l-5 4 5 4M5 0l5 4-5 4M1-1-1 9" stroke="#2696c9"/>
+    </g>
+    <g id="search" stroke="#154b6f">
+      <circle r="17" fill="#feffff" stroke-width="2"/>
+      <circle cx="-2" cy="-2" r="7" fill="#cfedfa" stroke-width="2.3"/>
+      <path d="M3 3l6 6" stroke-width="3.6"/>
+    </g>
+    <g id="database" stroke="#12847f" stroke-width="2">
+      <path d="M-15-10v20a15 6 0 0 0 30 0v-20" fill="#c7f7ed"/>
+      <ellipse cy="-10" rx="15" ry="6" fill="#fff"/>
+      <path d="M-15 0a15 6 0 0 0 30 0"/>
+    </g>
+    <g id="host" stroke="#124869" stroke-width="2.2">
+      <path d="M-27-4a19 19 0 0 1-1-38 28 28 0 0 1 53-2 20 20 0 1 1 3 40Z" fill="#daf4fe"/>
+      <path d="M-21-39a20 20 0 0 1 21-15" stroke="#fff" stroke-width="4"/>
+      <path d="M0-36v21m-7-7 7 7 7-7" stroke="#1687a9" stroke-width="3"/>
+      <rect x="-46" y="4" width="92" height="42" rx="6" fill="#c1ddea" stroke="none" transform="translate(2 4)"/>
+      <rect x="-46" y="4" width="92" height="42" rx="6" fill="#fff"/>
+      <rect x="-40" y="10" width="80" height="30" rx="3" fill="#124869" stroke="none"/>
+      <g stroke="none">
+        <rect x="-34" y="16" width="20" height="18" rx="2.5" fill="#5cbcf0"/>
+        <rect x="-10" y="16" width="20" height="18" rx="2.5" fill="#b3e2f6"/>
+        <rect x="14" y="16" width="20" height="18" rx="2.5" fill="#3bdbbe"/>
+      </g>
+    </g>
+    <g id="latency">
+      <path d="M0 0v84h106" stroke="#185777" stroke-width="2"/>
+      <path d="M1 23h104" stroke="#068d82" stroke-width="2.3" stroke-dasharray="5 5"/>
+      <path d="M3 66 15 56 23 63 37 39 45 53 53 50 67 69 80 58 91 34 103 47V82H3Z" fill="#cbeaf8" opacity=".8"/>
+      <path d="M3 66 15 56 23 63 37 39 45 53 53 50 67 69 80 58 91 34 103 47" stroke="#1b86b5" stroke-width="2.8"/>
+      <circle cx="103" cy="47" r="3.2" fill="#fff" stroke="#1b86b5" stroke-width="2"/>
+    </g>
+  </defs>
+  <svg id="diagram" viewBox="-12 -4 384 192">
+    <!-- Three distinct services, one physical host. -->
+    <g stroke-width="2">
+      <path d="M58 34h9q6 0 10 6l15 26q3 6 9 6h15" stroke="#2696c9"/>
+      <path d="M58 92h63" stroke="#377394"/>
+      <path d="M58 150h9q6 0 10-6l15-26q3-6 9-6h15" stroke="#16aca1"/>
+      <circle cx="78" cy="92" r="3.5" stroke="#377394" fill="white"/>
+    </g>
+    <use href="#web" x="32" y="34"/>
+    <use href="#search" x="32" y="92"/>
+    <use href="#database" x="32" y="150"/>
+    <use href="#host" x="148" y="101"/>
+    <path d="M201 119h22m-6-5 6 5-6 5" stroke="#4286a4" stroke-width="2.3"/>
+    <use href="#latency" x="236" y="57"/>
+    <text x="235" y="45">Latency</text>
+    <text x="308" y="72" style="fill:#087f78">SLO</text>
+  </svg>
+  <svg id="compact" viewBox="0 0 150 282">
+    <use href="#web" x="25" y="28"/><use href="#search" x="75" y="28"/><use href="#database" x="125" y="28"/>
+    <g stroke-width="2.6">
+      <path d="M25 50v9l23 23v22" stroke="#2696c9"/>
+      <path d="M75 50v54" stroke="#377394"/>
+      <path d="M125 50v9l-23 23v22" stroke="#16aca1"/>
+    </g>
+    <use href="#host" x="75" y="128"/>
+    <use href="#latency" x="22" y="186"/>
+  </svg>
+</svg>

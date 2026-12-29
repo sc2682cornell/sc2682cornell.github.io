@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="plane" stroke="#185777" stroke-width="1.7">
+      <path d="M-86 0 0 36 86 0v8L0 44-86 8Z" fill="#98d5eb"/>
+      <path d="M0 36 86 0v8L0 44Z" fill="#438eae"/>
+      <path d="M-86 0 0-36 86 0 0 36Z" fill="currentColor"/>
+    </g>
+    <g id="label" stroke="#4b91b3" stroke-width="1.6">
+      <path d="M0 0h16"/>
+      <circle r="3.2" fill="#fff"/>
+    </g>
+  </defs>
+
+  <!-- Co-design across the system stack -->
+  <path d="M12 48v185M6 54l6-7 6 7m-12 172 6 7 6-7" stroke="#149c94" stroke-width="2.5"/>
+  <path d="M33 45v183M205 45v183M119 81v180" stroke="#8db9d0" stroke-width="1.6" stroke-dasharray="3 5"/>
+
+  <g transform="translate(119 228)">
+    <path d="M-86 1 0 37 86 1v10L0 47-86 11Z" fill="#103e5c"/>
+    <use href="#plane" color="#215779"/>
+    <path d="M-78 9 0 42 78 9" stroke="#aee7f9" stroke-width="3.6" stroke-dasharray="1 6"/>
+    <path d="M-64 0 0-27 64 0 0 27ZM-40 0 0-17 40 0 0 17Z" stroke="#7abdd7" stroke-width="1.4"/>
+    <path d="M-29 0 0-12 29 0 0 12Z" fill="#39d3bd" stroke="#b8f9ef" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(119 136.5)">
+    <use href="#plane" color="#e2f5fc"/>
+    <g stroke="#185777" stroke-width="4.5">
+      <path d="M-21-8-41 0-21 8M21-8 41 0 21 8"/>
+      <path d="M11-14-11 14" stroke="#149c94"/>
+    </g>
+  </g>
+
+  <g transform="translate(119 45)">
+    <use href="#plane" color="#e1faf6"/>
+    <path d="M-45 0-17-12 16 12 45 0 16-12-17 12ZM-17 12h33m-33-24h33" stroke="#188d8e" stroke-width="2"/>
+    <g stroke="#135875" stroke-width="1.6" fill="#fff">
+      <circle cx="-45" r="5" fill="#3ad6ba"/>
+      <circle cx="-17" cy="-12" r="5"/><circle cx="-17" cy="12" r="5"/>
+      <circle cx="16" cy="-12" r="5"/><circle cx="16" cy="12" r="5"/>
+      <circle cx="45" r="5" fill="#3ad6ba"/>
+    </g>
+  </g>
+
+  <g transform="translate(214 4)">
+    <use href="#label" y="45"/>
+    <use href="#label" y="136.5"/>
+    <use href="#label" y="228"/>
+  </g>
+  <g fill="#153e58" font-family="system-ui, sans-serif" font-size="16.5" font-weight="600">
+    <text x="238" y="55">Models &amp; Applications</text>
+    <text x="238" y="146.5">Frameworks &amp; Systems</text>
+    <text x="238" y="238">Chips &amp; Hardware</text>
+  </g>
+</svg>

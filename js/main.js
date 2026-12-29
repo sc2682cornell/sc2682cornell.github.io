@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const content = document.getElementById('content-data');
+  if (!content) return;
+
   const [, frontmatter, ...body] = content.textContent.trim().split(/^---\s*$/m);
   const profile = Object.fromEntries(
     frontmatter.trim().split('\n').map(line => {
@@ -118,11 +120,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+});
 
+document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.nav');
   const toggle = nav.querySelector('.nav__toggle');
-  const navLinks = [...nav.querySelectorAll('.nav__link')];
-  const pageSections = [...document.querySelectorAll('main > section[id]:not([hidden])')];
 
   function setMenuOpen(open) {
     toggle.setAttribute('aria-expanded', String(open));
@@ -143,6 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.focus();
     }
   });
+
+  const navLinks = [...nav.querySelectorAll('.nav__link[href^="#"]')];
+  if (!navLinks.length) return;
+  const pageSections = [...document.querySelectorAll('main > section[id]:not([hidden])')];
 
   function updateActiveLink() {
     const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
