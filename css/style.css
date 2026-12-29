@@ -169,10 +169,10 @@ a:hover { color: var(--accent-hover); }
 
 .about__bio { max-width: 78ch; }
 .about__bio p + p { margin-top: 0.75rem; }
-.about__recruitment {
-  color: #a02836;
-  font-weight: 700;
-}
+.about__bio .about__recruitment { margin-top: 1.25rem; }
+.about__recruitment strong { text-wrap: balance; }
+.about__recruitment span { text-wrap: pretty; }
+
 .about__bio h2 {
   margin: 1rem 0 0.35rem;
   font-size: 1.1rem;
@@ -376,9 +376,12 @@ a:hover { color: var(--accent-hover); }
 .lab__affiliation { margin-top: 0.4rem; }
 .lab__name, .lab__summary, .lab__affiliation { text-wrap: balance; }
 
-.lab__recruitment {
+.lab__mission .recruitment {
   grid-area: 2 / 2 / 4 / 3;
   align-self: center;
+}
+
+.recruitment {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -391,10 +394,16 @@ a:hover { color: var(--accent-hover); }
   line-height: 1.5;
 }
 
-.lab__recruitment svg { flex: none; color: var(--accent); }
-.lab__recruitment strong { display: block; margin-bottom: 0.15rem; }
-.lab__email { color: var(--accent); font-weight: 600; text-decoration: underline; }
-.lab__recruitment:hover { background: #e4f7f6; border-color: #8acdc9; }
+.recruitment::before {
+  content: "";
+  flex: none;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  background: url("../assets/images/recruitment.svg") center / contain no-repeat;
+}
+.recruitment strong { display: block; margin-bottom: 0.15rem; }
+.recruitment__email { color: var(--accent); font-weight: 600; text-decoration: underline; }
+.recruitment:hover { background: #e4f7f6; border-color: #8acdc9; }
 
 .lab__code {
   display: flex;
@@ -557,7 +566,7 @@ a:hover { color: var(--accent-hover); }
   .lab__name, .lab__affiliation { grid-column: 1 / -1; }
   .lab__name { margin-top: 0.6rem; }
   .lab__mission { grid-template-columns: 1fr; }
-  .lab__recruitment { grid-area: auto; }
+  .lab__mission .recruitment { grid-area: auto; }
 }
 
 @media (max-width: 42rem) {
@@ -595,6 +604,7 @@ a:hover { color: var(--accent-hover); }
 }
 
 @media (max-width: 35rem) {
-  .lab__recruitment { gap: 0.65rem; padding: 0.85rem; font-size: 0.94rem; }
-  .lab__recruitment svg { width: 1.75rem; }
+  .recruitment { gap: 0.65rem; padding: 0.85rem; font-size: 0.94rem; }
+  .recruitment::before { width: 1.75rem; }
+  .about__recruitment .recruitment { align-items: flex-start; }
 }
