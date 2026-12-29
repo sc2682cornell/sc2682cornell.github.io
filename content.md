@@ -90,7 +90,7 @@ I’m broadly interested in computer architecture and computer systems. In recen
 
 - **PARTIES: QoS-Aware Resource Partitioning for Multiple Interactive Services**  
   *Shuang Chen, Christina Delimitrou, José F. Martínez* — **ASPLOS 2019**  
-  [link](https://dl.acm.org/doi/10.1145/3297858.3304005) · [PDF](assets/files/PARTIES.pdf) · [Code](https://github.com/sc2682cornell/PARTIES) · [Slides](assets/ppt/PARTIES.pdf) · [Video](https://www.youtube.com/watch?v=t35sSEzSkiI&feature=youtu.be&themeRefresh=1)
+  [link](https://dl.acm.org/doi/10.1145/3297858.3304005) · [PDF](assets/files/PARTIES.pdf) · [Code](https://github.com/shuangchen-zju/PARTIES) · [Slides](assets/ppt/PARTIES.pdf) · [Video](https://www.youtube.com/watch?v=t35sSEzSkiI&feature=youtu.be&themeRefresh=1)
 
 - **Workload Characterization of Interactive Cloud Services on Big and Small Server Platforms**  
   *Shuang Chen, Shay GalOn, Christina Delimitrou, Srilatha Manne, José F. Martínez* — **IISWC 2017**  
