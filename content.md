@@ -8,7 +8,8 @@ university_url: https://www.zju.edu.cn
 affiliation_url: https://ai.zju.edu.cn/
 appointment: ZJU100 Young Professor, Ph.D. Advisor
 email: shuang.chen@zju.edu.cn
-scholar: https://scholar.google.com/citations?user=M_RDb50AAAAJ
+scholar: https://scholar.google.com/citations?user=iE3qyFUAAAAJ&hl=en&oi=sra
+orcid: https://orcid.org/0000-0002-5392-1458
 cv: assets/files/cv.pdf?v=f8c977b
 photo: assets/images/profile.jpg
 partner_name: Shunning Jiang
@@ -61,51 +62,51 @@ I’m broadly interested in computer architecture and computer systems. In recen
 
 - **ASAP: A Disaggregated and Asynchronous Inference System for MoE Prefill**  
   *Weiwei Chen, Shuang Chen\*, Lele Li, Qiang Hu, Han Li, Xin Ye, Ming Yan, Zhibin Yu* — **arXiv preprint · 2026**\
-  [arXiv](https://arxiv.org/abs/2606.22541) · [PDF](assets/files/asap.pdf)
+  [link](https://arxiv.org/abs/2606.22541) · [PDF](assets/files/asap.pdf)
 
 - **Harli: SLO-Aware Co-location of LLM Inference and PEFT-based Finetuning on Model-as-a-Service Platforms.**  
   *Ao Xu, Han Zhao, Weihao Cui, Quan Chen, Yukang Chen, Shulai Zhang, Shuang Chen, Jiemin Jiang, Zhibin Yu, Minyi Guo* — **arXiv preprint · 2025**\
-  [arXiv](https://arxiv.org/abs/2511.11729)
+  [link](https://arxiv.org/abs/2511.11729)
 
 - **Barbell: An Extensible Generator of On-Demand Loads for Interactive Cloud Services**  
   *Yuxuan Liu, Yeh-Ching Chung, Shuang Chen\** — **APPT 2026**\
-  [Springer](https://link.springer.com/chapter/10.1007/978-981-92-4805-6_4) · [PDF](assets/files/barbell.pdf)
+  [link](https://link.springer.com/chapter/10.1007/978-981-92-4805-6_4) · [PDF](assets/files/barbell.pdf)
 
 - **ShuffleInfer: Disaggregate LLM Inference for Mixed Downstream Workloads**  
   *Cunchen Hu, Heyang Huang, Liangliang Xu, Xusheng Chen, Chenxi Wang, Jiang Xu, Shuang Chen, Hao Feng, Sa Wang, Yungang Bao, Ninghui Sun, Yizhou Shan* — **TACO 2025**\
-  [ACM](https://dl.acm.org/doi/10.1145/3732941)
+  [link](https://dl.acm.org/doi/10.1145/3732941)
 
 - **UFO: The Ultimate QoS-Aware CPU Core Management for Virtualized and Oversubscribed Public Cloud**  
   *Yajuan Peng†, Shuang Chen†, Yi Zhao, Zhibin Yu* — **NSDI 2024**\
-  [USENIX](https://www.usenix.org/conference/nsdi24/presentation/peng) · [PDF](assets/files/UFO.pdf) · [Video](https://www.youtube.com/watch?v=GN2MnGzx4fs)
+  [link](https://www.usenix.org/conference/nsdi24/presentation/peng) · [PDF](assets/files/UFO.pdf) · [Video](https://www.youtube.com/watch?v=GN2MnGzx4fs)
 
 - **ReTail: Opting for Learning Simplicity to Enable QoS-Aware Power Management in the Cloud**  
   *Shuang Chen, Angela Jin, Christina Delimitrou, José F. Martínez* — **HPCA 2022**  
-  [IEEE](https://ieeexplore.ieee.org/document/9773201/) · [PDF](assets/files/ReTail.pdf) · [Slides](assets/ppt/ReTail.pdf) · [Video](https://www.bilibili.com/video/BV1hR4y1N7V1/?vd_source=63fbd8bfe569f37ea442b45de7198b1b)
+  [link](https://ieeexplore.ieee.org/document/9773201/) · [PDF](assets/files/ReTail.pdf) · [Slides](assets/ppt/ReTail.pdf) · [Video](https://www.bilibili.com/video/BV1hR4y1N7V1/?vd_source=63fbd8bfe569f37ea442b45de7198b1b)
 
 - **PIMCloud: QoS-Aware Resource Management of Latency-Critical Applications in Clouds with Processing-in-Memory**  
   *Shuang Chen, Yi Jiang, Christina Delimitrou, José F. Martínez* — **HPCA 2022**  
-  [IEEE](https://ieeexplore.ieee.org/document/9773228/) · [PDF](assets/files/PIMCloud.pdf) · [Slides](assets/ppt/PIMCloud.pdf) · [Video](https://www.bilibili.com/video/BV1Dr4y1H7th/?vd_source=63fbd8bfe569f37ea442b45de7198b1b)
+  [link](https://ieeexplore.ieee.org/document/9773228/) · [PDF](assets/files/PIMCloud.pdf) · [Slides](assets/ppt/PIMCloud.pdf) · [Video](https://www.bilibili.com/video/BV1Dr4y1H7th/?vd_source=63fbd8bfe569f37ea442b45de7198b1b)
 
 - **PARTIES: QoS-Aware Resource Partitioning for Multiple Interactive Services**  
   *Shuang Chen, Christina Delimitrou, José F. Martínez* — **ASPLOS 2019**  
-  [ACM](https://dl.acm.org/doi/10.1145/3297858.3304005) · [PDF](assets/files/PARTIES.pdf) · [Code](https://github.com/sc2682cornell/PARTIES) · [Slides](assets/ppt/PARTIES.pdf) · [Video](https://www.youtube.com/watch?v=t35sSEzSkiI&feature=youtu.be&themeRefresh=1)
+  [link](https://dl.acm.org/doi/10.1145/3297858.3304005) · [PDF](assets/files/PARTIES.pdf) · [Code](https://github.com/sc2682cornell/PARTIES) · [Slides](assets/ppt/PARTIES.pdf) · [Video](https://www.youtube.com/watch?v=t35sSEzSkiI&feature=youtu.be&themeRefresh=1)
 
 - **Workload Characterization of Interactive Cloud Services on Big and Small Server Platforms**  
   *Shuang Chen, Shay GalOn, Christina Delimitrou, Srilatha Manne, José F. Martínez* — **IISWC 2017**  
-  [IEEE](https://ieeexplore.ieee.org/document/8167770/) · [PDF](assets/files/iiswc17.pdf) · [Slides](assets/ppt/IISWC.pdf)
+  [link](https://ieeexplore.ieee.org/document/8167770/) · [PDF](assets/files/iiswc17.pdf) · [Slides](assets/ppt/IISWC.pdf)
 
 - **SWAP: Effective Fine-grain Management of Shared Last-level Caches with Minimum Hardware Support**  
   *Xiaodong Wang, Shuang Chen, Jeff Setter, José F. Martínez* — **HPCA 2017**  
-  [IEEE](https://ieeexplore.ieee.org/document/7920819/) · [PDF](assets/files/SWAP.pdf) · [Slides](assets/ppt/SWAP.pdf)
+  [link](https://ieeexplore.ieee.org/document/7920819/) · [PDF](assets/files/SWAP.pdf) · [Slides](assets/ppt/SWAP.pdf)
 
 - **A Study of Sorting Algorithms on Approximate Memory**  
   *Shuang Chen, Shunning Jiang, Bingsheng He, Xueyan Tang* — **SIGMOD 2016**  
-  [ACM](https://dl.acm.org/doi/10.1145/2882903.2882908) · [PDF](assets/files/sort.pdf) · [Slides](assets/ppt/SIGMOD.pdf)
+  [link](https://dl.acm.org/doi/10.1145/2882903.2882908) · [PDF](assets/files/sort.pdf) · [Slides](assets/ppt/SIGMOD.pdf)
 
 - **Bank Stealing for Conflict Mitigation in GPGPU Register File**  
   *Naifeng Jing, Shuang Chen, Shunning Jiang, Li Jiang, Chao Li, Xiaoyao Liang* — **ISLPED 2015**  
-  [IEEE](https://ieeexplore.ieee.org/document/7273490/) · [PDF](assets/files/bank.pdf)
+  [link](https://ieeexplore.ieee.org/document/7273490/) · [PDF](assets/files/bank.pdf)
 
 # Service
 

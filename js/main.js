@@ -42,9 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const profileLinks = document.getElementById('about-links');
   const links = [
+    ['Email', profile.email && 'mailto:' + profile.email],
     ['CV', profile.cv],
     ['Google Scholar', profile.scholar],
-    ['Email', profile.email && 'mailto:' + profile.email]
+    ['ORCID', profile.orcid]
   ];
 
   links.filter(([label, url]) => label && url).forEach(([label, url]) => {
