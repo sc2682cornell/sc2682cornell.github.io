@@ -6,7 +6,7 @@
       <path d="M-86 0 0-36 86 0 0 36Z" fill="currentColor"/>
     </g>
     <g id="label" stroke="#4b91b3" stroke-width="1.6">
-      <path d="M0 0h16"/>
+      <path d="M0 0h10"/>
       <circle r="3.2" fill="#fff"/>
     </g>
   </defs>
@@ -47,9 +47,9 @@
     <use href="#label" y="136.5"/>
     <use href="#label" y="228"/>
   </g>
-  <g fill="#153e58" font-family="system-ui, sans-serif" font-size="16.5" font-weight="600">
-    <text x="238" y="55">Models &amp; Applications</text>
-    <text x="238" y="146.5">Frameworks &amp; Systems</text>
-    <text x="238" y="238">Chips &amp; Hardware</text>
+  <g fill="#153e58" font-family="system-ui, sans-serif" font-size="19" font-weight="600">
+    <text x="232" y="56" textLength="204" lengthAdjust="spacingAndGlyphs">Models &amp; Applications</text>
+    <text x="232" y="147.5" textLength="211" lengthAdjust="spacingAndGlyphs">Frameworks &amp; Systems</text>
+    <text x="232" y="239" textLength="166" lengthAdjust="spacingAndGlyphs">Chips &amp; Hardware</text>
   </g>
 </svg>

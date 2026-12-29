@@ -35,7 +35,7 @@
           <p class="lab__name">Co-design and Optimization across Layers</p>
           <p class="lab__affiliation">College of Artificial Intelligence, Zhejiang University</p>
         </div>
-        <img class="lab__diagram" src="layers.svg?v=3" width="450" height="280" alt="The AI system stack from top to bottom: Models &amp; Applications, Frameworks &amp; Systems, and Chips &amp; Hardware.">
+        <img class="lab__diagram" src="layers.svg?v=4" width="450" height="280" alt="The AI system stack from top to bottom: Models &amp; Applications, Frameworks &amp; Systems, and Chips &amp; Hardware.">
       </div>
     </section>
 
@@ -72,29 +72,20 @@
             <img src="asap.svg?v=3" alt="An AI accelerator processes a prompt to generate tokens.">
             <div class="lab__topic-body">
               <h3 id="inference">Efficient LLM Inference</h3>
-              <p>We explore how to harness different hardware features to accelerate LLM inference.</p>
+              <p>We explore and exploit diverse hardware platforms to make LLM inference efficient and cost-effective.</p>
               <p class="lab__papers">
                 <a href="https://arxiv.org/abs/2606.22541">ASAP (arXiv'26)</a>
-              </p>
-            </div>
-          </article>
-          <article class="lab__topic" aria-labelledby="co-location">
-            <img src="inference.svg?v=3" alt="Inference and fine-tuning share one accelerator, each with its own performance target.">
-            <div class="lab__topic-body">
-              <h3 id="co-location">SLO-Aware LLM Workload Co-location</h3>
-              <p>We study how to run LLM inference and fine-tuning together on shared accelerators while meeting each workload’s performance targets.</p>
-              <p class="lab__papers">
-                <a href="https://arxiv.org/abs/2511.11729">Harli (arXiv'25)</a>
                 <a href="https://dl.acm.org/doi/10.1145/3732941">ShuffleInfer (TACO'25)</a>
               </p>
             </div>
           </article>
-          <article class="lab__topic" aria-labelledby="cloud">
+          <article class="lab__topic" id="cloud" aria-labelledby="co-location">
             <img src="cloud.svg?v=3" alt="Web, search, and database services share a cloud server while latency stays below the SLO threshold.">
             <div class="lab__topic-body">
-              <h3 id="cloud">SLO-Aware Cloud Service Co-location</h3>
-              <p>We aim to improve resource efficiency in the cloud through efficient and managed resource sharing, while meeting SLO constraints of cloud services.</p>
+              <h3 id="co-location">QoS-Aware Workload Co-location</h3>
+              <p>We aim to improve resource efficiency through efficient and managed resource sharing, while meeting SLO constraints of each colocated application.</p>
               <p class="lab__papers">
+                <a href="https://arxiv.org/abs/2511.11729">Harli (arXiv'25)</a>
                 <a href="https://www.usenix.org/conference/nsdi24/presentation/peng">UFO (NSDI'24)</a>
                 <a href="https://ieeexplore.ieee.org/document/9773201/">ReTail (HPCA'22)</a>
                 <a href="https://ieeexplore.ieee.org/document/9773228/">PIMCloud (HPCA'22)</a>
